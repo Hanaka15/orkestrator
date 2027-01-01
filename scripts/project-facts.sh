@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SessionStart hook. Prints a few facts about the project so the agent does not have to
-# look them up. Read-only, prints nothing outside a git repo, never fails the session.
+# look them up. Read-only. Outside a git repo it prints only the saved scripts. It never fails the session.
 input= t=
 [ -t 0 ] || input=$(head -c 20000)
 case $input in
@@ -9,6 +9,7 @@ case $input in
     t=$(printf '%s' "$input" | sed -n 's/.*"transcript_path":"\([^"]*\)".*/\1/p' | sed 's/\\\\/\//g')
     [ -z "$t" ] || echo "Memory folder for this project: ${t%/*}/memory/" ;;
 esac
+bash "$(dirname "$0")/memory.sh" scripts | grep '^Script: ' | head -20   # before the git check: they work in any folder
 command -v git >/dev/null || { echo "Orkestrator needs git, which is not installed. Tell the user."; exit 0; }
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" 2>/dev/null || exit 0

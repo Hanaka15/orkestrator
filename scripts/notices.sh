@@ -22,6 +22,7 @@ green='\\u001b[38;2;126;200;140m'; dim='\\u001b[39;2m'; undim='\\u001b[22m'; yel
 new=$(sed -n "$((seen + 1)),${total}p" "$log" | cut -c18- | tail -8 | esc | sed -E "
 s/^SAVED in ([^:]*)\.md: (.*)/${green}💾 Memory updated · \1$dim$under\2$undim/
 s/^FORGOTTEN from ([^:]*)\.md: (- )?(.*)/${yellow}💾 Memory forgotten · \1$under\3$off/
+s/^SCRIPT ([^:]*): ([^:]*): (.*)/${green}💾 Script \1 · \2$dim$under\3$undim/
 s/^SKILL ([^:]*): ([^:]*): (.*)/${green}💾 Skill \1 · \2$dim$under\3$undim/
 s/^SKILL ([^:]*): ([^:]*)$/${yellow}💾 Skill \1 · \2$off/
 s/^SUGGESTED: (.*)/${yellow}💾 Skill or rule suggested$under\1$off/

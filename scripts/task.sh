@@ -194,7 +194,8 @@ start)
   for f in "$(get "$id" root)"/.claude/skills/*/SKILL.md "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/skills/*/SKILL.md; do
     [ -f "$f" ] && ! grep -q '^disable-model-invocation: true' "$f" || continue
     echo "Skill: $f: $(awk '/^description:/ { d = NR; sub(/^description: *[>|]?-? */, ""); printf "%s ", $0; next } d && !/^ / { exit } d { gsub(/^ +/, ""); printf "%s ", $0 }' "$f" | cut -c1-120)"
-  done | head -12 ;;
+  done | head -12
+  bash "$(dirname "$0")/memory.sh" scripts | grep '^Script: ' | head -20; true ;;
 
 check) task "${1:-}"; mine "${2:-}"; [ "$st" = RUNNING ] || set_ "$id" status RUNNING; echo "OK: $id r$rev" ;;
 

@@ -154,6 +154,13 @@ if it holds in every project. If a skill turns out wrong, fix it at once.
 Tell the user in one line: the name, what it does, and that you can undo it with
 `orkestrator-memory undo <name>`.
 
+### Shared scripts
+Scripts in `~/.claude/scripts/` are listed when a session or a worker starts. Before you
+write a helper script, use or improve one from `orkestrator-memory scripts`. When you wrote one
+that another job could use, give it arguments instead of fixed paths, addresses and names, say
+in its first comment what it does and how to call it, test it, and run
+`orkestrator-memory script <file>`. Scripts that belong to one project stay in that project.
+
 When the user refers to something from before that you do not know, search the old
 conversations before you ask: `orkestrator-memory search <2-4 key words>`,
 and add `--all` first for other projects. Say when it was said, since it may be outdated.

@@ -12,14 +12,18 @@
 #   skill <name> [--all]        save a skill from standard input, for this project or all
 #   undo <name> [--all]         go back to the version before the last save
 #   skills                      list the skills saved this way
+#   script <file>             save a helper script in the shared library, for every project
+#   scripts                     list the library
 #   suggest "<lesson>"          put a possible skill or rule on the waiting list
 #   suggestions                 show the waiting list
 #   drop <number>|all           remove from the waiting list
 set -u
 home=${CLAUDE_CONFIG_DIR:-$HOME/.claude}; list=$home/orkestrator/suggestions.txt
-secret='sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|(password|passwd|secret|api[_-]?key|token)["'"'"' ]*[:=]["'"'"' ]*[^ ]{6,}'
+keys='sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY'
+secret=$keys'|(password|passwd|secret|api[_-]?key|token)["'"'"' ]*[:=]["'"'"' ]*[^ ]{6,}'
 log=$home/orkestrator/memory-log.txt; topics='decisions problems howto ideas'
 note() { mkdir -p "$home/orkestrator"; echo "$(date '+%Y-%m-%d %H:%M') $*${ORKESTRATOR_BY:+ (by $ORKESTRATOR_BY)}" >> "$log"; }
+about_() { grep -Ev '^#!' "$1" | head -1 | sed -nE 's@^(#|//) *@@p' | tr -d '\000-\037'; }   # the first comment of a script
 cmd=${1:-}; [ $# -eq 0 ] || shift
 case $cmd in
 search)
@@ -124,6 +128,21 @@ skills)
   for f in "${r%/.git}"/.claude/skills/*/SKILL.md "$home"/skills/*/SKILL.md; do
     grep -Fq '<!-- saved by Orkestrator -->' "$f" 2>/dev/null && { n=1; echo "$f: $(sed -n 's/^description: *//p' "$f" | head -1)"; }; done
   [ $n = 1 ] || echo "No saved skills yet" ;;
+script)
+  f=${1:-}; name=$(basename -- "$f"); lib=$home/scripts; no() { echo "REFUSED: $*"; exit 1; }
+  [ -f "$f" ] || { echo 'Usage: script <file>'; exit 1; }
+  printf '%s' "$name" | grep -Eq '^[a-z0-9][a-z0-9-]*\.(sh|py|js|mjs)$' || no "name it lowercase-with-hyphens, ending in .sh, .py, .js or .mjs"
+  about=$(about_ "$f"); [ ${#about} -ge 20 ] && [ ${#about} -le 250 ] || no "the first comment must say in 20 to 250 characters what it does and how to call it"
+  # Code may say token=$TOKEN, so only a written-out value counts as a secret here.
+  grep -Eiq -- "$keys|Bearer [A-Za-z0-9_-]{20,}|(password|passwd|secret|api[_-]?key|token)[\"']? *[:=] *[\"'][^\"'\$ ]{6,}[\"']" "$f" && no "it looks like it holds a secret. Read it from the environment"
+  printf '%s' "$about" | grep -Eiq '(ignore|disregard|forget) (all |any |the )*(previous|earlier|above|prior) (instructions|rules)' && no "the comment holds an instruction"
+  cmp -s "$f" "$lib/$name" && { echo "Already saved"; exit 0; }
+  mkdir -p "$lib" || exit 1; did=created; [ ! -f "$lib/$name" ] || { did=improved; cp "$lib/$name" "$lib/$name.old" || exit 1; }
+  cp "$f" "$lib/$name.new" && mv "$lib/$name.new" "$lib/$name" && note "SCRIPT $did: $name: $about" && echo "SAVED $lib/$name" ;;
+scripts)
+  n=0; for f in "$home"/scripts/*.sh "$home"/scripts/*.py "$home"/scripts/*.js "$home"/scripts/*.mjs; do
+    [ -f "$f" ] && { n=1; echo "Script: $f: $(about_ "$f" | cut -c1-250)"; }; done
+  [ $n = 1 ] || echo "No saved scripts yet" ;;
 suggest)
   t=$(printf '%s' "$*" | tr '\n\t' '  ' | cut -c1-300); [ -n "$t" ] || { echo 'Usage: suggest "<lesson>"'; exit 1; }
   if printf '%s' "$t" | grep -Eiq -- "$secret"; then echo "REFUSED: this looks like it holds a secret"; exit 1; fi

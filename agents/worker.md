@@ -40,6 +40,11 @@ the new goal and use the new revision. If one says WRONG PLACE, change nothing a
 - Never weaken, skip or delete a test to make it pass, and never write code that only
   satisfies the tests. If a test looks wrong, report BLOCKED and say why.
 
+- Before you write a throwaway helper script, use one of the scripts that `task start` listed
+  if it fits. If you wrote one that other projects could use, give it arguments instead of
+  fixed paths, describe it in its first comment, and save it with
+  `orkestrator-memory script <file>`.
+
 ## When you are stuck
 You cannot wait for a reply. Commit what works, run one of these, then report:
 - `task stop ID REV BLOCKED "<exact question>"` for a decision, a file you do not own, a

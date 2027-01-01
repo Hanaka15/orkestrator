@@ -1,5 +1,5 @@
 {
   "name": "orkestrator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A development manager for Claude Code: it plans, hands work to background workers in their own git worktrees, has it checked, and merges it."
 }

@@ -57,6 +57,7 @@ Useful commands, which you can also ask Claude to run:
 | `orkestrator-task help` | all task commands |
 | `orkestrator-memory memories` | what is saved |
 | `orkestrator-memory forget <words>` | remove saved facts with these words |
+| `orkestrator-memory scripts` | helper scripts that every project can use |
 | `/orkestrator:save-lesson` | save what was just done as a reusable skill |
 
 The commands exist inside Claude Code, not in your normal terminal.
@@ -79,6 +80,7 @@ Nothing is stored in this repo or sent anywhere except to Claude.
 | Facts about a project | `~/.claude/projects/<project>/memory/` |
 | Facts about you | `~/.claude/rules/my-preferences.md` |
 | Memory log and settings | `~/.claude/orkestrator/` |
+| Shared scripts | `~/.claude/scripts/` |
 | Saved skills | `.claude/skills/` in the project, or `~/.claude/skills/` |
 
 ## Other MCP servers
