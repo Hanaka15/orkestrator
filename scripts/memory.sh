@@ -141,7 +141,7 @@ script)
   cp "$f" "$lib/$name.new" && mv "$lib/$name.new" "$lib/$name" && note "SCRIPT $did: $name: $about" && echo "SAVED $lib/$name" ;;
 scripts)
   n=0; for f in "$home"/scripts/*.sh "$home"/scripts/*.py "$home"/scripts/*.js "$home"/scripts/*.mjs; do
-    [ -f "$f" ] && { n=1; echo "Script: $f: $(about_ "$f" | cut -c1-250)"; }; done
+    [ -f "$f" ] && { [ $n = 1 ] || echo "Shared script library in $home/scripts. Check it before you write a new script, and save reusable ones with: orkestrator-memory script <file>"; n=1; echo "Script: $f: $(about_ "$f" | cut -c1-250)"; }; done
   [ $n = 1 ] || echo "No saved scripts yet" ;;
 suggest)
   t=$(printf '%s' "$*" | tr '\n\t' '  ' | cut -c1-300); [ -n "$t" ] || { echo 'Usage: suggest "<lesson>"'; exit 1; }

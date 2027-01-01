@@ -195,7 +195,7 @@ start)
     [ -f "$f" ] && ! grep -q '^disable-model-invocation: true' "$f" || continue
     echo "Skill: $f: $(awk '/^description:/ { d = NR; sub(/^description: *[>|]?-? */, ""); printf "%s ", $0; next } d && !/^ / { exit } d { gsub(/^ +/, ""); printf "%s ", $0 }' "$f" | cut -c1-120)"
   done | head -12
-  bash "$(dirname "$0")/memory.sh" scripts | grep '^Script: ' | head -20; true ;;
+  bash "$(dirname "$0")/memory.sh" scripts | grep -v '^No saved' | head -21; true ;;
 
 check) task "${1:-}"; mine "${2:-}"; [ "$st" = RUNNING ] || set_ "$id" status RUNNING; echo "OK: $id r$rev" ;;
 

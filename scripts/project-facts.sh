@@ -9,7 +9,7 @@ case $input in
     t=$(printf '%s' "$input" | sed -n 's/.*"transcript_path":"\([^"]*\)".*/\1/p' | sed 's/\\\\/\//g')
     [ -z "$t" ] || echo "Memory folder for this project: ${t%/*}/memory/" ;;
 esac
-bash "$(dirname "$0")/memory.sh" scripts | grep '^Script: ' | head -20   # before the git check: they work in any folder
+bash "$(dirname "$0")/memory.sh" scripts | grep -v '^No saved' | head -21   # before the git check: they work in any folder
 command -v git >/dev/null || { echo "Orkestrator needs git, which is not installed. Tell the user."; exit 0; }
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" 2>/dev/null || exit 0
