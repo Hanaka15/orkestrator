@@ -1,0 +1,12 @@
+# Saved state never belongs in this repo
+*.log
+*.jsonl
+*-state/
+memory/
+memory-log.txt
+suggestions.txt
+requests.md
+settings*.json
+.claude/
+*backup*
+.env*

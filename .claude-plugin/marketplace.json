@@ -1,0 +1,11 @@
+{
+  "name": "orkestrator",
+  "owner": { "name": "Hanaka15" },
+  "plugins": [
+    {
+      "name": "orkestrator",
+      "source": "./",
+      "description": "A development manager for Claude Code, with background workers, a reviewer and memory."
+    }
+  ]
+}
